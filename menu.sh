@@ -1,20 +1,19 @@
 #!/bin/bash
-
+# Default menu, that's show many tools for users
+# author: ruan-slv
+# date: 2026-08-08
 menu() {
   echo "*********************************************"
   echo "**                Bashub                  ***"
   echo "** Forked from DEVAPP and refact for Linux **"
   echo "*********************************************"
-
-  echo "(0) exit"
-  echo "(1) dbeaver"
-  echo "(2) git"
-  echo "(3) jdk + maven"
-  echo "(4) mariadb"
-  echo "(5) docker"
-  echo "(6) vscode + vscodium"
-  echo "(7) intelij + android studio"
-  echo "(8) node + npm + yarn"
-  echo "(9) sdk"
-  echo "(10) all"
+  echo "(0) - exit"
+  echo "(1) - Java JDK"
+  echo "(2) - Flutter SDK"
+  echo "(3) - Git + Docker"
+  echo "(4) - Python"
+  echo "(5) - Node.js + npm + yarn"
+  echo "(6) - Android Studio + Intelij IDEA"
+  echo "(7) - VScode + Zed"
+  echo "(8) - Vim + NeoVim"
 }
