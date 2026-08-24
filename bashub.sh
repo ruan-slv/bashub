@@ -1,18 +1,45 @@
 #!/bin/bash
+
 # author: ruan-slv
-# date: 2026-08-08
-# Attribute file permission to execute others file programs
-chmod +x ./menu.sh
-chmod +x ./installJDK.sh
-chmod +x ./bashub.sh
-# Load files
-source ./menu.sh
+# createAt: 2026-08-08
+# updateAt: 2026-08-23
+
+menu() {
+  echo "*********************************************"
+  echo "**                Bashub                  ***"
+  echo "** Forked from DEVAPP and refact for Linux **"
+  echo "*********************************************"
+  echo "(0) - exit"
+  echo "(1) - Java JDK"
+  echo "(2) - Flutter SDK"
+  echo "(3) - Git + Docker"
+  echo "(4) - Python"
+  echo "(5) - Node.js + npm + yarn"
+  echo "(6) - Android Studio + Intelij IDEA"
+  echo "(7) - VScode + Zed"
+  echo "(8) - Vim + NeoVim"
+}
+
+# Attribute file permission to execute all file programs
+chmod +x *.sh
+
 # Variable initialize
 option=-1
+
 # For loop as service to give the menu for users
 while [ "$option" -ne 0 ]; do
     read -p "Option:" option
     case $option in
-    	0) echo "Stop the program..." && exit 0;;
-    	1) source ./installJDK.sh && ./installJDK;;
+    	0) 
+            echo "Stop the program..."
+            exit 0
+        ;;
+    	1) 
+            source /java/install_jdk.sh
+            ./install_java_jdk
+        ;;
+        default)
+            echo "Invalid option. Try again."
+            menu()
+        ;;
 done
