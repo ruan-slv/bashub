@@ -4,6 +4,9 @@
 # createAt: 2026-08-08
 # updateAt: 2026-08-23
 
+cd ~
+mkdir Bashub
+
 menu() {
   echo "*********************************************"
   echo "**                Bashub                  ***"
@@ -37,6 +40,10 @@ while [ "$option" -ne 0 ]; do
     	1) 
             source /java/install_jdk.sh
             ./install_java_jdk
+        ;;
+        2)
+            source /flutter/install_flutter.sh
+            ./install_flutter_sdk
         ;;
         default)
             echo "Invalid option. Try again."
