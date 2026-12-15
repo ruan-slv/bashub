@@ -2,51 +2,48 @@
 
 # author: ruan-slv
 # createAt: 2026-08-08
-# updateAt: 2026-08-23
+# updateAt: 2026-12-15
 
-cd ~
-mkdir Bashub
+# List of tools who you can choose to install
+tools=(
+    "(0) - Exit"
+    "(1) - Git"
+    "(2) - Docker"
+    "(3) - Wget"
+    "(4) - Curl"
+    "(5) - Vim"
+    "(6) - Vscode"
+    "(7) - Node"
+    "(8) - Npm"
+    "(9) - Java"
+    "(10) - Flutter"
+)
 
+# Initial menu space
 menu() {
   echo "*********************************************"
-  echo "**                Bashub                  ***"
+  echo "***               Bashub                  ***"
   echo "** Forked from DEVAPP and refact for Linux **"
   echo "*********************************************"
-  echo "(0) - exit"
-  echo "(1) - Java JDK"
-  echo "(2) - Flutter SDK"
-  echo "(3) - Git + Docker"
-  echo "(4) - Python"
-  echo "(5) - Node.js + npm + yarn"
-  echo "(6) - Android Studio + Intelij IDEA"
-  echo "(7) - VScode + Zed"
-  echo "(8) - Vim + NeoVim"
+
+  for tool in "${tools[@]}"; do
+    echo "$tool"
+  done
 }
 
-# Attribute file permission to execute all file programs
-chmod +x *.sh
-
-# Variable initialize
-option=-1
-
-# For loop as service to give the menu for users
+option = -1
 while [ "$option" -ne 0 ]; do
-    read -p "Option:" option
+    menu
+    read -r -p "Choose tool: " $option
+
     case $option in
-    	0) 
-            echo "Stop the program..."
+        0)
+            echo "Finished."
             exit 0
         ;;
-    	1) 
-            source /java/install_jdk.sh
-            ./install_java_jdk
+        1)
+            source ./git.sh
+            git_installer
         ;;
-        2)
-            source /flutter/install_flutter.sh
-            ./install_flutter_sdk
-        ;;
-        default)
-            echo "Invalid option. Try again."
-            menu()
-        ;;
+    esac
 done
