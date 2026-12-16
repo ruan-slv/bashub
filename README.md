@@ -1,14 +1,17 @@
 # Bashub
+#### by ruan-slv
 
-Programa com finalidade de configurar setup de forma automática via scripts bash.
+Basic script that made in bash to fetch all necessary tools automatically.
 
-## Publico desejado
+## Public
 
-- Base Debian (Em desenvolvimento)
-- Base RedHat (Não iniciado)
-- Base Arch (Não iniciado)
+This script was made own used, so I don't know if this script can help you with something. Case you want to try or modify anything you're free.
 
-## Ferramentas
+- Debian Based
+- Rhel Based
+- Arch Based
+
+## Tools
 
 - Git
 - Docker
@@ -16,7 +19,6 @@ Programa com finalidade de configurar setup de forma automática via scripts bas
 - Curl
 - Vim
 - Vscode
-- Node
-- Npm
+- Node e Npm
 - Java
 - Flutter
