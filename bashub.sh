@@ -31,10 +31,10 @@ menu() {
   done
 }
 
-option = -1
+read -r -p "Choose tool: " $option
+
 while [ "$option" -ne 0 ]; do
     menu
-    read -r -p "Choose tool: " $option
 
     case $option in
         0)
@@ -42,7 +42,7 @@ while [ "$option" -ne 0 ]; do
             exit 0
         ;;
         1)
-            source ./git.sh
+            source ./installers/git.sh
             git_installer
         ;;
     esac
