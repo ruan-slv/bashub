@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Load file to get OS setup
-source ~/.etc/os-release
+source /etc/os-release
 
 # Create a directory center tools by bashub
 cd ~
@@ -17,7 +17,7 @@ git_installer() {
         source ~/.bashrc
         git --version
         echo "Installed!"
-    elif [[ "$ID" == "fedora\rhel" ]]; then
+    elif [[ "$ID" == "fedora" || "$ID" == "rhel" ]]; then
         echo "Installing git on Rhel Packages..."
         sudo dnf check-update -y
         sudo dnf install git -y
@@ -26,7 +26,7 @@ git_installer() {
         echo "Installed!"
     elif [[ "$ID" == "arch" ]]; then
         echo "Installing git on Arch Packages..."
-        sudo packman -Sy -y
+        sudo pacman -Sy -y
         sudo pacman -S git -y
         source ~/.bashrc
         git --version
@@ -48,32 +48,20 @@ docker_installer() {
         sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
         sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-        # Add the repository to Apt sources:
-        sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
-Types: deb
-URIs: https://download.docker.com/linux/debian
-Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
-Components: stable
-Architectures: $(dpkg --print-architecture)
-Signed-By: /etc/apt/keyrings/docker.asc
-EOF
+        # Add the repository to Apt sources
+        printf 'Types: deb\nURIs: https://download.docker.com/linux/debian\nSuites: %s\nComponents: stable\nArchitectures: %s\nSigned-By: /etc/apt/keyrings/docker.asc\n' \
+            "$(. /etc/os-release && echo "$VERSION_CODENAME")" \
+            "$(dpkg --print-architecture)" \
+            | sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null
+
         sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
         sudo systemctl status docker
         sudo systemctl start docker
         sudo apt update
         echo "Installed!"
-    elif [[ "$ID" == "fedora\rhel" ]]; then
+    elif [[ "$ID" == "fedora" || "$ID" == "rhel" ]]; then
         echo "Installing docker on Rhel Packages..."
-        sudo dnf remove docker \
-                  docker-client \
-                  docker-client-latest \
-                  docker-common \
-                  docker-latest \
-                  docker-latest-logrotate \
-                  docker-logrotate \
-                  docker-engine \
-                  podman \
-                  runc
+        sudo dnf remove docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-engine podman runc
         sudo dnf -y install dnf-plugins-core
         sudo dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
         sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
@@ -97,7 +85,7 @@ wget_installer() {
         sudo apt install wget -y
         wget --version
         echo "Installed!"
-    elif [[ "$ID" == "fedora\rhel" ]]; then
+    elif [[ "$ID" == "fedora" || "$ID" == "rhel" ]]; then
         echo "Installing wget on Rhel Packages..."
         sudo dnf install wget -y
         wget --version
@@ -118,7 +106,7 @@ curl_installer() {
         sudo apt install curl -y
         curl --version
         echo "Installed!"
-    elif [[ "$ID" == "fedora\rhel" ]]; then
+    elif [[ "$ID" == "fedora" || "$ID" == "rhel" ]]; then
         echo "Installing curl on Debian Packages..."
         sudo dnf install curl -y
         curl --version
@@ -140,7 +128,7 @@ vim_installer() {
         which vim
         vim --version
         echo "Installed!"
-    elif [[ "$ID" == "fedora\rhel" ]]; then
+    elif [[ "$ID" == "fedora" || "$ID" == "rhel" ]]; then
         echo "Installing vim on Rhel Packages..."
         sudo dnf install vim -y
         vim --version
@@ -162,7 +150,7 @@ vscode_installer() {
         sudo dpkg -i vscode.deb -y
         source ~/.bashrc
         echo "Installed!"
-    elif [[ "$ID" == "fedora\rhel" ]]; then
+    elif [[ "$ID" == "fedora" || "$ID" == "rhel" ]]; then
         echo "Installing vscode on Rhel Packages..."
         wget https://code.visualstudio.com/thank-you?dv=linux64_rpm&build=stable -O vscode.rpm
         sudo dnf install vscode.rpm -y
@@ -178,7 +166,7 @@ vscode_installer() {
 
 # Function to install node and npm
 node_installer() {
-    if [[ "$ID" == "debian" || "$ID" == "fedora\rhel" || "$ID" == "arch" ]]; then
+    if [[ "$ID" == "debian" || "$ID" == "fedora" || "$ID" == "rhel" || "$ID" == "arch" ]]; then
         echo "Installing node and npm on Universal Packages..."
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
         \. "$HOME/.nvm/nvm.sh"
@@ -193,7 +181,6 @@ node_installer() {
 # Function to install java
 java_installer() {
     read -p "Choose jdk version: (0) - jdk21 or (1) - jdk25" option
-    $option=$1
     if [[ "$ID" == "debian" ]]; then
         echo "Installing jdk on Debian Packages..."
         case $option in
@@ -208,11 +195,12 @@ java_installer() {
             *)
                 echo "Inválid option."
                 exit 1
+            ;;
         esac
         source ~/.bashrc
         java --version
         echo "Installed!"
-    elif [[ "$ID" == "fedora\rhel" ]]; then
+    elif [[ "$ID" == "fedora" || "$ID" == "rhel" ]]; then
         echo "Installing jdk on Rhel Packages..."
         case $option in
             0)
@@ -240,6 +228,10 @@ java_installer() {
             1)
                 sudo pacman -Syu jdk25-openjdk -y
             ;;
+            *)
+                echo "Inválid option."
+                exit 1
+            ;;
         esac
         source ~/.bashrc
         java --version
@@ -247,6 +239,7 @@ java_installer() {
     fi
 }
 
+# Function to install flutter
 flutter_installer() {
     if [[ "$ID" == "debian" ]]; then
         echo "Installing flutter on Debian Packages..."
@@ -256,7 +249,7 @@ flutter_installer() {
         tar -xf flutter.tar.xz
         echo 'export PATH="$HOME/Bashub/flutter/bin:$PATH"' >> ~/.bashrc
         echo "Installed!"
-    elif [[ "$ID" == "fedora\rhel" ]]; then
+    elif [[ "$ID" == "fedora" || "$ID" == "rhel" ]]; then
         echo "Installing flutter on Rhel Packages..."
         sudo dnf upgrade -y
         sudo dnf install -y curl git unzip xz zip mesa-libGLU
@@ -275,6 +268,24 @@ flutter_installer() {
     fi
 }
 
+# Function to install code lite
+code_lite_installer() {
+    if [[ "$ID" == "debian" ]]; then
+        echo "Installing code lite on Debian Packages..."
+        sudo apt update
+        sudo apt install build-essential git cmake libgtk-3-dev libssh-dev libsqlite3-dev libmariadb-dev libpq-dev libpcre2-dev bison flex universal-ctags libgl-dev libglew-dev fonts-noto
+        sudo fc-cache -fv
+        git clone https://github.com/eranif/codelite.git
+        cd codelite
+        git submodule update --init --recursive
+        ./build.sh
+        echo "Installed!"
+    else
+        echo "Inválid OS."
+        exit 1
+    fi
+}
+
 # Function to install all tools options
 install_all_tools() {
     # Execute all function to install tools
@@ -287,6 +298,7 @@ install_all_tools() {
     node_installer
     java_installer
     flutter_installer
+    code_lite_installer
 }
 
 # List of tools who you can choose to install
@@ -301,6 +313,8 @@ tools=(
     "(7) - NVM, Node e Npm"
     "(8) - Java"
     "(9) - Flutter"
+    "(10) - Code lite"
+    "(11) - Install all tools"
 )
 
 # Initial menu space
@@ -316,45 +330,28 @@ menu() {
   done
 }
 
-read -r -p "Choose tool: " $option
-
-while [[ "$option" -ne 0 ]]; do
+while true; do
     menu
+    read -r -p "Choose tool: " option
+
+    if [[ ! "$option" =~ ^[0-9]+$ ]]; then
+        echo "Choose numbers only (0-10)."
+        continue
+    fi
 
     case $option in
-        0)
-            echo "Finished."
-            exit 0
-        ;;
-        1)
-            git_installer
-        ;;
-        2)
-            docker_installer
-        ;;
-        3)
-            wget_installer
-        ;;
-        4)
-            curl_installer
-        ;;
-        5)
-            vim_installer
-        ;;
-        6)
-            vscode_installer
-        ;;
-        7)
-            node_installer
-        ;;
-        8)
-            java_installer
-        ;;
-        9)
-            flutter_installer
-        ;;
-        10)
-            install_all_tools
-        ;;
+        0) echo "Finished." && exit 0 ;;
+        1) git_installer ;;
+        2) docker_installer ;;
+        3) wget_installer ;;
+        4) curl_installer ;;
+        5) vim_installer ;;
+        6) vscode_installer ;;
+        7) node_installer ;;
+        8) java_installer ;;
+        9) flutter_installer ;;
+        10) code_lite_installer ;;
+        11) install_all_tools ;;
+        *) echo "Inválid option, choose option between (0-10)."
     esac
 done
