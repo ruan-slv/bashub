@@ -5,8 +5,12 @@ source /etc/os-release
 
 # Create a directory center tools by bashub
 cd ~
-mkdir Bashub
-cd ~/Bashub
+if [[ -d "Bashub" ]]; then
+    cd ~/Bashub
+else
+    mkdir Bashub
+    cd ~/Bashub
+fi
 
 # Function to install git
 git_installer() {
