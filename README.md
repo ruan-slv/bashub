@@ -1,24 +1,20 @@
 # Bashub
-#### by ruan-slv
 
-Basic script that made in bash to fetch all necessary tools automatically.
+Script de automação focado em instalação de ferramentas unicamente para debian.
 
-## Public
+## Como clonar e executar o programa
 
-This script was made own used, so I don't know if this script can help you with something. Case you want to try or modify anything you're free.
+Antes de executar o script `bashub.sh`, você precisa seguir algumas etapas, tais elas:
 
-- Debian Based
-- Rhel Based
-- Arch Based
+``` bash
+git clone https://github.com/ruan-slv/bashub.git      # Clona o repositório git do projeto
+cd bashub                                             # Acessa o diretório clonado
+chmod +x bashub.sh                                    # Dá as permissões necessárias para o programa
+./bashub.sh                                           # Executa o programa
+```
 
-## Tools
+Quando realizado o processo de execução, o programa irá listar dois menus, sendo o principal contendo a operação para as ferramentas, como instalação. Já o submenu será responsável por listar as ferramentas em que os usuários poderão baixar.
 
-- Git
-- Docker
-- Wget
-- Curl
-- Vim
-- Vscode
-- Node e Npm
-- Java
-- Flutter
+### Finalidade
+
+Este programa tem como finalidade utilização própria, caso tenha interesse em atualizar ou modifica-lo fique a vontade, pois este programa fica sob a licença [MIT Licence](LICENSE)

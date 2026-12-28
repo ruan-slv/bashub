@@ -12,6 +12,10 @@ else
     cd ~/Bashub
 fi
 
+################################################################################
+# FUNCTIONS TO INSTALL SOME TOOLS                                              #
+################################################################################
+
 # Function to install git
 git_installer() {
     if [[ "$ID" == "debian" ]]; then
@@ -249,9 +253,15 @@ flutter_installer() {
         echo "Installing flutter on Debian Packages..."
         sudo apt update -y && sudo apt upgrade -y
         sudo apt install -y curl git unzip xz-utils zip libglu1-mesa -y
+        wget https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.3.7/android-studio-rabbit3-patch1-linux.tar.gz -O android_studio.tar.xz
         wget https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz -O flutter.tar.xz
+        tar -xf android_studio.tar.xz
         tar -xf flutter.tar.xz
         echo 'export PATH="$HOME/Bashub/flutter/bin:$PATH"' >> ~/.bashrc
+        source ~/.bashrc
+        dart --version
+        flutter --version
+        flutter doctor
         echo "Installed!"
     elif [[ "$ID" == "fedora" || "$ID" == "rhel" ]]; then
         echo "Installing flutter on Rhel Packages..."
@@ -290,6 +300,13 @@ code_lite_installer() {
     fi
 }
 
+# Function to install dbeaver community
+dbeaver_installer() {
+    sudo wget -q -O - https://dbeaver.io/debs/dbeaver.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/dbeaver.gpg.key
+    echo "deb [signed-by=/usr/share/keyrings/dbeaver.gpg.key] https://dbeaver.io/debs/dbeaver-ce /" | sudo tee /etc/apt/sources.list.d/dbeaver.list
+    sudo apt-get update -y && sudo apt-get install dbeaver-ce -y
+}
+
 # Function to install all tools options
 install_all_tools() {
     # Execute all function to install tools
@@ -305,18 +322,26 @@ install_all_tools() {
     code_lite_installer
 }
 
+################################################################################
+
+# List of options who user can choose
+actions=(
+    "[0] - Exit"
+    "[1] - Install"
+)
+
 # List of tools who you can choose to install
 tools=(
-    "(0) - Exit"
-    "(1) - Git"
-    "(2) - Docker"
-    "(3) - Wget"
-    "(4) - Curl"
-    "(5) - Vim"
-    "(6) - Vscode"
-    "(7) - NVM, Node e Npm"
-    "(8) - Java"
-    "(9) - Flutter"
+    "(0)  - Exit"
+    "(1)  - Git"
+    "(2)  - Docker"
+    "(3)  - Wget"
+    "(4)  - Curl"
+    "(5)  - Vim"
+    "(6)  - Vscode"
+    "(7)  - NVM, Node e Npm"
+    "(8)  - Java"
+    "(9)  - Flutter"
     "(10) - Code lite"
     "(11) - Install all tools"
 )
@@ -329,33 +354,60 @@ menu() {
   echo "**  https://github.com/rfdouro/DEVAPP.git  **"
   echo "*********************************************"
 
-  for tool in "${tools[@]}"; do
-    echo "$tool"
+  for action in "${actions[@]}"; do
+    echo "$action"
   done
+}
+
+# Submenu option tool
+submenu() {
+    echo "*********************************************"
+    echo "***               Tools                   ***"
+    echo "**   Some option to install many tools     **"
+    echo "*********************************************"
+
+    for tool in "${tools[@]}"; do
+        echo "$tool"
+    done
 }
 
 while true; do
     menu
-    read -r -p "Choose tool: " option
+    read -r -p "Choose action who you want: " action
 
-    if [[ ! "$option" =~ ^[0-9]+$ ]]; then
-        echo "Choose numbers only (0-10)."
+    if [[ ! "$action" =~ ^[0-3]+$ ]]; then
+        echo "Choose numbers only (0-3)."
         continue
     fi
 
     case $option in
-        0) echo "Finished." && exit 0 ;;
-        1) git_installer ;;
-        2) docker_installer ;;
-        3) wget_installer ;;
-        4) curl_installer ;;
-        5) vim_installer ;;
-        6) vscode_installer ;;
-        7) node_installer ;;
-        8) java_installer ;;
-        9) flutter_installer ;;
-        10) code_lite_installer ;;
-        11) install_all_tools ;;
-        *) echo "Inválid option, choose option between (0-10)."
+        0)
+            echo "Finished!"
+            exit 0
+        ;;
+        1)
+            submenu
+            read -r -p "Choose tool who you want: " tool
+
+            if [[ ! "$tool" =~ ^[0-9]+$ ]]; then
+                echo "Choose numbers only (0-9)."
+                continue
+            fi
+
+            case $tool in
+                0)  echo "Finished!" && exit 0  ;;
+                1)  git_installer               ;;
+                2)  docker_installer            ;;
+                3)  wget_installer              ;;
+                4)  curl_installer              ;;
+                5)  vim_installer               ;;
+                6)  vscode_installer            ;;
+                7)  node_installer              ;;
+                8)  java_installer              ;;
+                9)  flutter_installer           ;;
+                10) code_lite_installer         ;;
+                11) install_all_tools           ;;
+            esac
+        ;;
     esac
 done
